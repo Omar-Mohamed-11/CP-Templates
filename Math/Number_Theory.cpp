@@ -150,6 +150,11 @@ ld distance(ld x1, ld y1, ld x2, ld y2)
     return sqrtl(powl(abs(x2 - x1), 2) + powl(abs(y2 - y1), 2));
 }
 
+// Know is the point p is on the line a---b {(0 => on the line), (- => on the right), (+ => on the left)}
+int online(pair<int, int> &p, pair<int, int> &a, pair<int, int> &b){
+    return ((b.first - a.first) * (p.second - a.second) - (b.second - a.second) * (p.first - a.first));
+}
+
 //------------------------------------(Divisors)-------------------------------------//
 vector<ll> divisors(ll n)
 {

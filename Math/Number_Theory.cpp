@@ -279,25 +279,18 @@ void sieve()
 }
 
 // ----------(Linear Sieve)---------- //
-vector<int> lp(N); // is_prime if(lp[i] >= 2 && lp[i] == i)
+vector<bool> isprime(N, 1);
 vector<int> pr;
 void linearSieve()
 {
     // Time = o(N)
-    for (int i = 2; i < N; i++)
-    {
-        if (lp[i] == 0)
-        {
-            lp[i] = i;
-            pr.push_back(i);
-        }
-        for (int j = 0; j < pr.size() && i * pr[j] < N; j++)
-        {
-            lp[i * pr[j]] = pr[j];
-            if (pr[j] == lp[i])
-            {
-                break;
-            }
+    isprime[0] = isprime[1] = 0;
+    for(ll i = 2; i < N; i++){
+        if(isprime[i]) pr.push_back(i);
+        for(auto p : pr){
+            if(i * p >= N) break;
+            isprime[i * p] = 0;
+            if(i % p == 0) break;
         }
     }
 }

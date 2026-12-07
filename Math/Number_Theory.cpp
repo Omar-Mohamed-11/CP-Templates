@@ -96,10 +96,10 @@ ll divisable_range_count(ll l, ll r, ll x)
 bool is_power_of(ll n, ll x)
 {
     // Checks if (x^any_number == n)
-    if (n <= 0)
-        return 0;
-    ll p = log(n) / log(x);
-    return (pow(x, p) == n);
+    if(n <= 0) return 0;
+    if(x == 1) return 1;
+    while(n % x == 0) n /= x;
+    return n == 1;
 }
 
 string big_add(string s, ll n)
